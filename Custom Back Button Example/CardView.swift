@@ -7,12 +7,11 @@
 
 import SwiftUI
 
-struct CardView: View {
-    let title: String
+struct CardView<Content: View>: View {
+    @ViewBuilder let content: () -> Content
 
     var body: some View {
-        Text(title)
-            .font(.largeTitle)
+        content()
             .padding(24)
             .background(
                 RoundedRectangle(cornerRadius: 10)
@@ -24,5 +23,5 @@ struct CardView: View {
 }
 
 #Preview {
-    CardView(title: "Title")
+    CardView { Text("Content") }
 }
