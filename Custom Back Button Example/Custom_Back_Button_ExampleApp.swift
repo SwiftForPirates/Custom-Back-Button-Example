@@ -2,7 +2,7 @@
 //  Custom_Back_Button_ExampleApp.swift
 //  Custom Back Button Example
 //
-//  Created by LennartWisbar on 05.12.25.
+//  Created by Lennart Wisbar on 05.12.25.
 //
 
 import SwiftUI
