@@ -7,21 +7,26 @@
 
 import SwiftUI
 
-struct CardView<Content: View>: View {
-    @ViewBuilder let content: () -> Content
+struct CardModifier: ViewModifier {
+    let padding: CGFloat
 
-    var body: some View {
-        content()
-            .padding(24)
+    func body(content: Content) -> some View {
+        content
+            .padding(padding)
             .background(
                 RoundedRectangle(cornerRadius: 10)
                     .fill(Color(uiColor: .systemBackground))
                     .shadow(radius: 8)
             )
-            .tint(.primary)
+    }
+}
+
+extension View {
+    func card(padding: CGFloat = 12) -> some View {
+        modifier(CardModifier(padding: padding))
     }
 }
 
 #Preview {
-    CardView { Text("Content") }
+    Text("Content").card()
 }

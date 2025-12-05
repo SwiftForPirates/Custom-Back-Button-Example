@@ -13,24 +13,26 @@ struct ContentView: View {
             NavigationLink {
                 DetailView()
             } label: {
-                CardView {
-                    HStack(spacing: 16) {
-                        Text("⚔")
-                        VStack(spacing: -4) {
-                            Text("Enter")
-                                .font(.largeTitle)
-                                .monospaced()
+                HStack(spacing: 16) {
+                    Text("⚔")
 
-                            Text("(if you dare)")
-                                .font(.footnote)
-                                .monospaced()
-                                .foregroundStyle(.secondary)
-                                .padding(.bottom, 5)
-                        }
-                        Text("⚔")
+                    VStack(spacing: -4) {
+                        Text("Enter")
+                            .font(.largeTitle)
+                            .monospaced()
+
+                        Text("(if you dare)")
+                            .font(.footnote)
+                            .monospaced()
+                            .foregroundStyle(.secondary)
+                            .padding(.bottom, 5)
                     }
-                    .font(.system(size: 42))
+
+                    Text("⚔")
                 }
+                .font(.system(size: 42))
+                .tint(.primary)
+                .card()
             }
         }
     }
