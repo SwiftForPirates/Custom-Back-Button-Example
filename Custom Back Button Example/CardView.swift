@@ -13,11 +13,11 @@ struct CardModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(
+            .background {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(Color(uiColor: .systemBackground))
                     .shadow(radius: 8)
-            )
+            }
     }
 }
 
