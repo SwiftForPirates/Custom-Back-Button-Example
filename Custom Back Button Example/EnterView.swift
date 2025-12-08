@@ -10,25 +10,30 @@ import SwiftUI
 struct EnterView: View {
     var body: some View {
         HStack(spacing: 16) {
-            Text("⚔")
-
-            VStack(spacing: -4) {
-                Text("Enter")
-                    .font(.largeTitle)
-                    .monospaced()
-
-                Text("(if you dare)")
-                    .font(.footnote)
-                    .monospaced()
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 5)
-            }
-
-            Text("⚔")
+            crossedSwords
+            message.padding(.bottom, 5)
+            crossedSwords
         }
         .font(.system(size: 42))
         .tint(.primary)
         .card()
+    }
+
+    private var crossedSwords: some View {
+        Text("⚔")
+    }
+
+    private var message: some View {
+        VStack(spacing: -4) {
+            Text("Enter")
+                .font(.largeTitle)
+                .monospaced()
+
+            Text("(if you dare)")
+                .font(.footnote)
+                .monospaced()
+                .foregroundStyle(.secondary)
+        }
     }
 }
 
