@@ -11,11 +11,19 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             NavigationLink {
-                DetailView()
+                DetailView().centered()
             } label: {
-                EnterView()
+                EnterView().centered()
             }
         }
+    }
+}
+
+private extension View {
+    func centered() -> some View {
+        self
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea()
     }
 }
 
